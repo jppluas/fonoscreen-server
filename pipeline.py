@@ -13,9 +13,25 @@ BASE_DIR = Path(__file__).resolve().parent
 AUDIOS_DIR = BASE_DIR / "audios"
 
 BATERIA = [
+    ("/b/", "abeja"),
+    ("/g/", "agua"), 
+    ("/b/", "boca"),
+    ("/f/", "cafe"),
+    ("/m/", "cama"),
+    ("/k/", "casa"),
+    ("/d/", "dedo"),
+    ("/f/", "foco"),
+    ("/g/", "gato"),
+    ("/d/", "helado"),
+    ("/l/", "luna"),
     ("/m/", "mamá"), 
-    ("/t/", "taza"), 
-    ("/g/", "gato")
+    ("/n/", "mano"),
+    ("/n/", "nariz"),
+    ("/p/", "papa"),
+    ("/l/", "pelota"),
+    ("/p/", "sopa"),
+    ("/k/", "vaca"),
+    ("/t/", "taza")
     # Descomentar el resto de la batería para pruebas completas
 ]
 

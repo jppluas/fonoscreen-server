@@ -56,7 +56,7 @@ class MotorFonologico:
 
     def capturar_y_evaluar(self, palabra_esperada, fonema_objetivo):
         import threading
-        vad_iterator = self.VADIterator(self.model_vad, threshold=0.3, sampling_rate=16000, min_silence_duration_ms=600, speech_pad_ms=400)
+        vad_iterator = self.VADIterator(self.model_vad, threshold=0.3, sampling_rate=16000, min_silence_duration_ms=100, speech_pad_ms=150)
         audio_buffer = []
         started, ended = threading.Event(), threading.Event()
         
