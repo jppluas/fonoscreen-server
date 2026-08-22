@@ -16,6 +16,24 @@ if platform.system() == "Windows":
 
 MATCH_SCORE, MISMATCH_SCORE, GAP_PENALTY = 2, -1, -2
 
+def normalizar_fonemas_es(fonemas):
+    """
+    Convierte alófonos normales del español a la representación
+    fonémica usada por la batería.
+    """
+    return (
+        fonemas
+        .replace(" ", "")
+        .replace("ɡ", "g")
+        .replace("β", "b")
+        .replace("ð", "d")
+        .replace("ɣ", "g")
+        .replace("θ", "s")
+        .replace("ˈ", "")
+        .replace("ˌ", "")
+    )
+
+
 def alinear_nw(esperado, producido):
     n, m = len(esperado), len(producido)
     score_matrix = [[0] * (m + 1) for _ in range(n + 1)]
@@ -81,10 +99,27 @@ class MotorFonologico:
         transcripcion = self.processor.batch_decode(torch.argmax(logits, dim=-1))[0].lower()
         if not transcripcion.strip(): transcripcion = "[sin respuesta]"
 
-        # 2. Arreglo de la letra "g" internacional
-        fon_esp = phonemize(palabra_esperada, language='es', strip=True, backend='espeak').replace(" ", "").replace("ɡ", "g")
-        fon_prod = "-" if transcripcion == "[sin respuesta]" else phonemize(transcripcion, language='es', strip=True, backend='espeak').replace(" ", "").replace("ɡ", "g")
-        
+        fon_esp = normalizar_fonemas_es(
+            phonemize(
+                palabra_esperada,
+                language='es',
+                strip=True,
+                backend='espeak'
+            )
+        )
+
+        fon_prod = (
+            "-"
+            if transcripcion == "[sin respuesta]"
+            else normalizar_fonemas_es(
+                phonemize(
+                    transcripcion,
+                    language='es',
+                    strip=True,
+                    backend='espeak'
+                )
+            )
+        )
         if fon_prod == "-":
             esp_al = list(fon_esp)
             prod_al = ["-"] * len(fon_esp)
